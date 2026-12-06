@@ -14,12 +14,22 @@
 import mysql from 'mysql2/promise';
 import { config } from './env.js';
 import { logger } from '../utils/logger.js';
+import { readFileSync } from 'node:fs';
 
 let pool = null;
 
 /** Cree (une seule fois) le pool de connexions. */
 export function getPool() {
   if (pool) return pool;
+
+  const sslConfig = config.db.ssl
+    ? {
+        ssl: {
+          ca: config.db.sslCaPath ? readFileSync(config.db.sslCaPath, 'utf8') : undefined,
+          rejectUnauthorized: true,
+        },
+      }
+    : {};
 
   pool = mysql.createPool({
     host: config.db.host,
@@ -40,7 +50,7 @@ export function getPool() {
     dateStrings: false,
     namedPlaceholders: true,
     multipleStatements: false,
-    ...(config.db.ssl ? { ssl: { rejectUnauthorized: false } } : {}),
+    ...sslConfig,
   });
 
   return pool;
@@ -63,6 +73,15 @@ export async function getConnection({ withDatabase = true } = {}) {
         password: config.db.password,
       };
 
+  const sslConfig = config.db.ssl
+    ? {
+        ssl: {
+          ca: config.db.sslCaPath ? readFileSync(config.db.sslCaPath, 'utf8') : undefined,
+          rejectUnauthorized: true,
+        },
+      }
+    : {};
+
   return mysql.createConnection({
     ...target,
     charset: 'utf8mb4_unicode_ci',
@@ -71,13 +90,17 @@ export async function getConnection({ withDatabase = true } = {}) {
     supportBigNumbers: true,
     bigNumberStrings: true,
     multipleStatements: false,
-    ...(config.db.ssl ? { ssl: { rejectUnauthorized: false } } : {}),
+    ...sslConfig,
   });
 }
 
-/** Execute une requete parametree et renvoie les lignes. */
-export async function query(sql, params = {}) {
-  const [rows] = await getPool().execute(sql, params);
+
+/** Execute une requete avec echappement des parametres par mysql2.
+ * Utilise query() pour assurer la compatibilite des clauses LIMIT/OFFSET
+ * avec TiDB Cloud.
+ */
+export async function query(sql, params = []) {
+  const [rows] = await getPool().query(sql, params);
   return rows;
 }
 

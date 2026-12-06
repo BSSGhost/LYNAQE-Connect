@@ -33,9 +33,33 @@ if (existsSync(ENV_FILE)) {
   envFileMissing = true;
 }
 
+/** Chemin absolu du certificat CA TLS, resolu depuis PROJECT_ROOT. */
+export const SSL_CA_PATH = (() =>
+ {
+  const caRaw = process.env['DB_SSL_CA'];
+  if (!caRaw) return undefined;
+  const caPath = path.resolve(PROJECT_ROOT, caRaw);
+  return caPath;
+})();
+
+/** Vrai si le certificat CA est manquant alors que le SSL est active. */
+let _sslCaMissing = false;
+const dbSsl = process.env['DB_SSL'];
+if (dbSsl && SSL_CA_PATH === undefined) {
+  _sslCaMissing = true;
+  configProblems.push(
+    'Variable d\'environnement manquante : DB_SSL_CA requise quand DB_SSL=true',
+  );
+} else if (dbSsl && SSL_CA_PATH !== undefined && !existsSync(SSL_CA_PATH)) {
+  _sslCaMissing = true;
+  configProblems.push(
+    `Certificat CA introuvable : ${SSL_CA_PATH}. ` +
+      'Verifiez que DB_SSL_CA pointe vers un fichier existant.',
+  );
+}
+
 /**
  * Valeur brute d'une variable, SANS trim : un mot de passe peut commencer ou
- * finir par un espace, et le modifier serait un bug silencieux.
  */
 function raw(name) {
   const value = process.env[name];
@@ -145,6 +169,7 @@ export const config = Object.freeze({
     user: str('DB_USER', 'root', { required: true }),
     password: secret('DB_PASSWORD') ?? '',
     ssl: bool('DB_SSL', false),
+    sslCaPath: SSL_CA_PATH,
     connectionLimit: int('DB_CONNECTION_LIMIT', 10, { min: 1, max: 100 }),
     connectTimeout: int('DB_CONNECT_TIMEOUT', 10000, { min: 1000, max: 60000 }),
     createIfMissing: bool('DB_CREATE_IF_MISSING', true),

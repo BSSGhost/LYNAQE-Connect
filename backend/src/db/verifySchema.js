@@ -146,7 +146,7 @@ export async function verifySchema(connection) {
   const indexByKey = new Map();
   for (const row of indexRows) {
     const key = `${row.TABLE_NAME}.${row.INDEX_NAME}`;
-    if (!indexByKey.has(key)) indexByKey.set(key, { table: row.TABLE_NAME, nonUnique: row.NON_UNIQUE, columns: [] });
+    if (!indexByKey.has(key)) indexByKey.set(key, { table: row.TABLE_NAME, nonUnique: Number(row.NON_UNIQUE), columns: [] });
     indexByKey.get(key).columns.push(row.COLUMN_NAME);
   }
   for (const [key, expectedColumns] of Object.entries(REQUIRED_INDEXES)) {
@@ -161,20 +161,28 @@ export async function verifySchema(connection) {
   }
 
   // Un numero de suivi unique = un seul proprietaire par suggestion.
-  const trackingIndex = indexByKey.get('suggestions.uq_suggestions_tracking_code');
-  add(
-    'Numeros de suivi uniques',
-    Boolean(trackingIndex) && trackingIndex.nonUnique === 0,
-    trackingIndex ? (trackingIndex.nonUnique === 0 ? 'contrainte UNIQUE active' : 'contrainte absente') : 'index absent',
-  );
+const trackingIndex = indexByKey.get('suggestions.uq_suggestions_tracking_code');
+add(
+  'Numeros de suivi uniques',
+  Boolean(trackingIndex) && Number(trackingIndex.nonUnique) === 0,
+  trackingIndex
+    ? (Number(trackingIndex.nonUnique) === 0
+        ? 'contrainte UNIQUE active'
+        : 'contrainte absente')
+    : 'index absent',
+);
 
-  // Un soutien unique par suggestion et par personne.
-  const supportIndex = indexByKey.get('supports.uq_supports_suggestion_supporter');
-  add(
-    'Soutiens uniques (anti-doublon)',
-    Boolean(supportIndex) && supportIndex.nonUnique === 0,
-    supportIndex ? (supportIndex.nonUnique === 0 ? 'contrainte UNIQUE active' : 'contrainte absente') : 'index absent',
-  );
+// Un soutien unique par suggestion et par personne.
+const supportIndex = indexByKey.get('supports.uq_supports_suggestion_supporter');
+add(
+  'Soutiens uniques (anti-doublon)',
+  Boolean(supportIndex) && Number(supportIndex.nonUnique) === 0,
+  supportIndex
+    ? (Number(supportIndex.nonUnique) === 0
+        ? 'contrainte UNIQUE active'
+        : 'contrainte absente')
+    : 'index absent',
+);
 
   // --- 4. Chiffre-obligatoire --------------------------------------------
   const [suggestionColumns] = await connection.query(
