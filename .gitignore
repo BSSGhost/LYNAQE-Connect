@@ -16,6 +16,10 @@ pnpm-debug.log*
 *.pem
 *.key
 
+# Autoriser uniquement le certificat CA public de TiDB Cloud
+!/certs/
+!/certs/tidb-ca.pem
+
 # Artefacts de build
 dist/
 build/
