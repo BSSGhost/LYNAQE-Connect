@@ -138,7 +138,7 @@ function detailHtml(data) {
           </div>
           <div class="admin-action-field">
             <label for="moderation-note">Note interne</label>
-            <textarea id="moderation-note" rows="2" maxlength="${LIMITS.moderationNoteMax}" placeholder="Ajouter une note pour l'administration…">${esc(s.moderationNote ?? '')}</textarea>
+            <textarea id="moderation-note" rows="2" maxlength="${LIMITS.moderationNoteMax}" placeholder="Ajouter une note pour GOSCO…">${esc(s.moderationNote ?? '')}</textarea>
           </div>
 
           <div class="admin-actions-footer">

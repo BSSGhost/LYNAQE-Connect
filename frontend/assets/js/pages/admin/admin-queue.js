@@ -31,7 +31,7 @@ export async function render(context) {
         <header class="admin-page-heading">
           <p class="admin-page-eyebrow">LYNAQE de Sédhiou</p>
           <h1>À traiter</h1>
-          <p>Les suggestions qui attendent une première réponse de l’administration.</p>
+          <p>Les suggestions qui attendent une première réponse de GOSCO.</p>
         </header>
         <div id="queue-counts" class="queue-count-grid" aria-label="Suggestions par étape"></div>
         <section class="admin-results-panel" aria-label="Suggestions à traiter">

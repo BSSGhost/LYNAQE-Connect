@@ -68,7 +68,7 @@ export async function render() {
           <div class="login-form-heading">
             <span class="login-security-mark">${icon('lock', { size: 19 })}</span>
             <p class="login-form-overline">ACCÈS SÉCURISÉ</p>
-            <h2 id="login-title">Espace administration</h2>
+            <h2 id="login-title">Espace GOSCO</h2>
             <p>Gérez les suggestions et participez à l'amélioration de votre lycée.</p>
           </div>
 
@@ -131,7 +131,7 @@ export async function render() {
     try {
       const { data } = await adminApi.login(password.value);
       setAdminToken(data.token);
-      toast('Connexion réussie. Bienvenue !', 'success');
+      toast('Connexion réussie. Bienvenue dans votre Espace GOSCO !', 'success');
       navigate(ROUTES.adminSuggestions, { replace: true });
     } catch (error) {
       const message =

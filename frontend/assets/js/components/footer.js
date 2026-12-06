@@ -40,7 +40,7 @@ export function renderFooter() {
           <li><a href="${href(ROUTES.about)}">À propos</a></li>
           <li><a href="${href(ROUTES.rules)}">Règles de participation</a></li>
           <li><a href="${href(ROUTES.privacy)}">Confidentialité</a></li>
-          <li><a href="${href(ROUTES.admin)}">Espace administration</a></li>
+          <li><a href="${href(ROUTES.admin)}">Espace GOSCO</a></li>
         </ul>
       </div>
     </div>

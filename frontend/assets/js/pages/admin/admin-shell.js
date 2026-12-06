@@ -27,7 +27,7 @@ const SIDEBAR_ITEMS = [
  */
 export function guardAdmin() {
   if (isAdmin()) return true;
-  toast('Connecte-toi pour accéder à l’administration.', 'warning');
+  toast('Connecte-toi pour accéder à votre Espace GOSCO.', 'warning');
   navigate(ROUTES.admin, { replace: true });
   return false;
 }
@@ -98,7 +98,7 @@ function headerHtml() {
           ${icon('menu', { size: 20 })}
           <span class="admin-header-toggle-label">Masquer</span>
         </button>
-        <div class="admin-header-context"><span>Administration</span><small>LYNAQE Connect</small></div>
+        <div class="admin-header-context"><span>GOSCO</span><small>LYNAQE Connect</small></div>
       </div>
       <div class="admin-header-actions">
         <button class="admin-theme-toggle" id="admin-theme-toggle" type="button" aria-label="Changer de thème">
@@ -187,7 +187,7 @@ export function adminLoginHtml() {
     <div class="admin-login" role="dialog" aria-modal="true" aria-label="Connexion administration">
       <form class="panel login-card" id="login-form" novalidate>
         <span class="login-mark">${icon('lock', { size: 30 })}</span>
-        <h1>Espace administration</h1>
+        <h1>Espace GOSCO</h1>
         <p class="field-hint">Gérez les suggestions et participez à l'amélioration de votre lycée.</p>
 
         <div class="field">

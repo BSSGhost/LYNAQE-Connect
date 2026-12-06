@@ -87,7 +87,7 @@ function dashboardHtml(data) {
 
   return `<div class="container admin-stats">
     <header class="page-header">
-      <p class="eyebrow">Tableau de bord</p>
+      <p class="eyebrow">Tableau de bord GOSCO</p>
       <h1>Statistiques</h1>
       <p class="lead">
         Données calculées en direct depuis la base. Dernière suggestion :
